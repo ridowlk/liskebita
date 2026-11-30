@@ -1585,6 +1585,12 @@
           }
 
           if (siswaData && siswaData.length > 0) {
+            const ketua = siswaData.find(s => s.is_ketua_kelas === true) || siswaData[0];
+            const ketuaEl = document.getElementById('ketuaKelasName');
+            if (ketuaEl && ketua && ketua.nama_siswa) {
+              ketuaEl.innerText = ketua.nama_siswa.trim();
+            }
+
             masterSiswaList = siswaData.map(s => ({
               id: s.id,
               name: s.nama_siswa,
@@ -1619,6 +1625,8 @@
           console.warn('Load Supabase gagal, menggunakan database cache lokal:', e);
         }
       }
+
+      
 
       populateMasterSiswaSelect();
       updateDayBadgeCounts();
