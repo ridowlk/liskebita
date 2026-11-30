@@ -35,7 +35,7 @@ class _LoginPageState extends State<LoginPage> {
       'name': 'SUSYANI, S.Pd., M.M.',
       'role': 'Guru',
       'nisn': '198203152006042002',
-      'email': 'sitirahmawatismk@smkn1tgt.sch.id',
+      'email': 'susyanismk@smkn1tgt.sch.id',
       'password': 'xirpl12026',
     },
     {
