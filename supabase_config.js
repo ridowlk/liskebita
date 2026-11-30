@@ -10,8 +10,8 @@ if (typeof window !== 'undefined' && window.supabase) {
   supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
 }
 
-// Sinkronisasi data akun resmi dari database Supabase (Admin, Guru, Siswa)
-// Terakhir disinkronkan langsung dari tabel Supabase: admin, guru, siswa
+// Fallback data akun lokal jika offline atau query Supabase gagal
+// Akan otomatis ditimpa oleh syncAccountsFromSupabase() saat terhubung
 const DB_ACCOUNTS = [
   // 1. ADMIN (Tabel: admin)
   {
@@ -42,7 +42,7 @@ const DB_ACCOUNTS = [
     username: '198203152006042002',
     nip: '198203152006042002',
     jabatan: 'Waka Kesiswaan',
-    email: 'sitirahmawatismk@smkn1tgt.sch.id',
+    email: 'susyanismk@smkn1tgt.sch.id',
     pass: 'xirpl12026',
     id: 2,
     table: 'guru'
@@ -151,9 +151,92 @@ const DB_ACCOUNTS = [
   }
 ];
 
+// Ambil daftar akun terbaru langsung dari Supabase untuk dropdown login
+async function syncAccountsFromSupabase() {
+  if (!supabaseClient && typeof window !== 'undefined' && window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  }
+  if (!supabaseClient) return DB_ACCOUNTS;
+
+  try {
+    const [adminRes, guruRes, siswaRes] = await Promise.all([
+      supabaseClient.from('admin').select('*').order('id', { ascending: true }),
+      supabaseClient.from('guru').select('*').order('id', { ascending: true }),
+      supabaseClient.from('siswa').select('*').order('id', { ascending: true })
+    ]);
+
+    const liveAccounts = [];
+
+    if (adminRes.data) {
+      adminRes.data.forEach(a => {
+        liveAccounts.push({
+          role: 'Admin',
+          name: a.nama || 'Admin Piket',
+          username: a.username,
+          email: a.email || a.username,
+          pass: a.password,
+          id: a.id,
+          table: 'admin'
+        });
+      });
+    }
+
+    if (guruRes.data) {
+      guruRes.data.forEach(g => {
+        liveAccounts.push({
+          role: 'Guru',
+          name: g_name(g.nama_guru),
+          username: g.nip,
+          nip: g.nip,
+          jabatan: g.jabatan,
+          email: g.email || g.nip,
+          pass: g.password,
+          id: g.id,
+          table: 'guru'
+        });
+      });
+    }
+
+    if (siswaRes.data) {
+      siswaRes.data.forEach(s => {
+        liveAccounts.push({
+          role: 'Siswa',
+          name: (s.nama_siswa || '').trim(),
+          username: s.nis,
+          nis: s.nis,
+          email: s.email || s.nis,
+          pass: s.password,
+          id: s.id,
+          table: 'siswa'
+        });
+      });
+    }
+
+    if (liveAccounts.length > 0) {
+      DB_ACCOUNTS.splice(0, DB_ACCOUNTS.length, ...liveAccounts);
+    }
+  } catch (err) {
+    console.warn('Gagal sinkronisasi dropdown dari Supabase:', err);
+  }
+
+  return DB_ACCOUNTS;
+}
+
+// Otomatis jalankan sinkronisasi saat halaman dimuat dan kirim event 'supabase-accounts-synced'
+if (typeof window !== 'undefined') {
+  window.addEventListener('DOMContentLoaded', async () => {
+    await syncAccountsFromSupabase();
+    window.dispatchEvent(new CustomEvent('supabase-accounts-synced', { detail: DB_ACCOUNTS }));
+  });
+}
+
 // Helper autentikasi login (Mendukung login via Email, Username, NIS, atau NIP)
 async function authenticateUser(identifierInput, password) {
   const query = identifierInput.trim().toLowerCase();
+
+  if (!supabaseClient && typeof window !== 'undefined' && window.supabase) {
+    supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+  }
 
   // 1. Cek langsung dari Supabase secara realtime
   if (supabaseClient) {
