@@ -1,6 +1,6 @@
 // Konfigurasi Database Supabase untuk Liskebita (Aplikasi Piket Kelas)
 const SUPABASE_CONFIG = {
-  url: 'https://zckaalhcopsuuxqbiylr.supabase.co/rest/v1/',
+  url: 'https://zckaalhcopsuuxqbiylr.supabase.co',
   anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpja2FhbGhjb3BzdXV4cWJpeWxyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxMzMzMTMsImV4cCI6MjEwMzcwOTMxM30.1mOkfpvhS_8FcIA_DlXq0A1I14OEkaiskQdnutTLSSc'
 };
 
