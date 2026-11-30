@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Absen Piket Kelas - LISKEBITA</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Pro / Free Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #172554;
+      --primary-light: #3b82f6;
+      --accent: #f59e0b;
+      --bg-slate: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --status-hadir: #10b981;
+      --status-hadir-bg: #d1fae5;
+      --status-izin: #3b82f6;
+      --status-izin-bg: #dbeafe;
+      --status-sakit: #f59e0b;
+      --status-sakit-bg: #fef3c7;
+      --status-alpha: #ef4444;
+      --status-alpha-bg: #fee2e2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-color);
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      filter: invert(1);
+    }
+
+    .nav-brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 6px 14px 6px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .btn-logout {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 10px;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-logout:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #ef4444;
+    }
+
+    /* MAIN CONTAINER */
+    .dashboard-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+
+    /* BANNER INFO KELAS */
+    .class-hero-card {
+      background: radial-gradient(circle at 85% 20%, #2563eb 0%, #1e40af 60%, #172554 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 28px 36px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .class-hero-card::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      top: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .class-info-left {
+      position: relative;
+      z-index: 2;
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .class-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .class-meta-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-item i {
+      color: #93c5fd;
+    }
+
+    .class-date-box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 16px 24px;
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      text-align: right;
+    }
+
+    .current-day {
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #bfdbfe;
+    }
+
+    .current-date {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .live-time {
+      font-size: 13px;
+      font-family: monospace;
+      margin-top: 4px;
+      color: #e0e7ff;
+    }
+
+    /* STATS SUMMARY ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .stat-icon.total {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .stat-icon.hadir {
+      background: var(--status-hadir-bg);
+      color: var(--status-hadir);
+    }
+
+    .stat-icon.izin {
+      background: var(--status-izin-bg);
+      color: var(--status-izin);
+    }
+
+    .stat-icon.absen {
+      background: var(--status-alpha-bg);
+      color: var(--status-alpha);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* FILTER & SEARCH BAR */
+    .table-toolbar {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 280px;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* DATA TABLE */
+    .table-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: #f8fafc;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    th {
+      padding: 16px 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-main);
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .student-name {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .student-nisn {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .task-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* BADGE STATUS */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-badge.hadir {
+      background: var(--status-hadir-bg);
+      color: #065f46;
+    }
+
+    .status-badge.izin {
+      background: var(--status-izin-bg);
+      color: #1e40af;
+    }
+
+    .status-badge.sakit {
+      background: var(--status-sakit-bg);
+      color: #92400e;
+    }
+
+    .status-badge.alpha {
+      background: var(--status-alpha-bg);
+      color: #991b1b;
+    }
+
+    .status-badge.belum {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    /* STATUS SELECT BUTTONS */
+    .status-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-action-status {
+      border: 1px solid var(--border-color);
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-action-status:hover {
+      background: #f8fafc;
+    }
+
+    .btn-action-status.active-hadir {
+      background: var(--status-hadir);
+      color: #fff;
+      border-color: var(--status-hadir);
+    }
+
+    .btn-action-status.active-izin {
+      background: var(--status-izin);
+      color: #fff;
+      border-color: var(--status-izin);
+    }
+
+    .btn-action-status.active-sakit {
+      background: var(--status-sakit);
+      color: #fff;
+      border-color: var(--status-sakit);
+    }
+
+    .btn-action-status.active-alpha {
+      background: var(--status-alpha);
+      color: #fff;
+      border-color: var(--status-alpha);
+    }
+
+    .btn-action-status.active-belum {
+      background: #64748b;
+      color: #fff;
+      border-color: #64748b;
+    }
+
+    /* TABS NAVIGASI DI DASHBOARD */
+    .dashboard-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 4px;
+    }
+
+    .dash-tab-btn {
+      padding: 10px 18px;
+      border: none;
+      background: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 10px 10px 0 0;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .dash-tab-btn.active {
+      color: var(--primary);
+    }
+
+    .dash-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* DAY TABS (SENIN - KAMIS) */
+    .day-tabs-container {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .day-tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f8fafc;
+      border: 1.5px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .day-tab-pill:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .day-tab-pill.active {
+      background: linear-gradient(135deg, var(--primary), #1e3a8a);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(30, 64, 175, 0.25);
+    }
+
+    .day-tab-pill .badge-count {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.08);
+      color: inherit;
+    }
+
+    .day-tab-pill.active .badge-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .btn-add-student-piket {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-student-piket:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    /* DATE & CALENDAR PICKER PIKET */
+    .date-subtabs-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 4px 6px 4px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-picker-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .calendar-picker-box:focus-within,
+    .calendar-picker-box:hover {
+      border-color: var(--primary-light);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .calendar-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-quick-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-quick-date:hover {
+      background: #eff6ff;
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-quick-date.active {
+      background: #eff6ff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .date-subtab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #ffffff;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .date-subtab-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .date-subtab-btn.active {
+      background: #eff6ff;
+      border-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .date-subtab-btn .date-count-tag {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .date-subtab-btn.active .date-count-tag {
+      background: var(--primary-light);
+      color: #ffffff;
+    }
+
+    .btn-view-doc-thumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-top: 4px;
+    }
+
+    .btn-view-doc-thumb:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .btn-delete-doc {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #dc2626;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-delete-doc:hover {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .btn-delete-piket {
+      background: none;
+      border: 1px solid #fee2e2;
+      color: #ef4444;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11.5px;
+      transition: all 0.15s;
+    }
+
+    .btn-delete-piket:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    /* MODAL POPUP */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 26px 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      animation: modalFadeIn 0.2s ease-out;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-close-modal {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .btn-close-modal:hover {
+      color: #0f172a;
+    }
+
+    .btn-doc-view {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-doc-view:hover {
+      background: #dbeafe;
+    }
+
+    .btn-edit-task {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .btn-edit-task:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 850px) {
+      .navbar {
+        padding: 14px 20px;
+      }
+
+      .dashboard-container {
+        padding: 0 16px;
+      }
+
+      .class-hero-card {
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .class-date-box {
+        text-align: left;
+        width: 100%;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 650px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <img src="assets/logo.png" alt="Liskebita Logo" class="nav-logo-img">
+    </a>
+
+    <div class="nav-user">
+      <div class="user-pill">
+        <div class="user-avatar" id="navAvatar">MR</div>
+        <div class="user-meta">
+          <span class="user-name" id="navUserName">Muhammad Rizky</span>
+          <span class="user-role" id="navUserRole">Siswa Piket</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn-logout" title="Keluar">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD CONTENT -->
+  <main class="dashboard-container">
+
+    <!-- HERO HEADER: KETERANGAN KELAS, WALI KELAS, & HARI/TANGGAL -->
+    <div class="class-hero-card">
+      <div class="class-info-left">
+        <div class="class-badge">
+          <i class="fa-solid fa-school"></i> Tahun Ajaran 2025/2026
+        </div>
+        <h1 class="class-title" id="classTitle">Kelas XI Rekayasa Perangkat Lunak 1</h1>
+        <div class="class-meta-details">
+          <div class="meta-item">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Wali Kelas: <strong id="waliKelasName">NUR FITRIYAH RAHMAH, S. Pd., M.M., Gr.</strong></span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-crown"></i>
+            <span>Ketua Kelas: <strong>Siti Rahmawati</strong></span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-broom"></i>
+            <span>Jadwal Regu: <strong>Regu Hari Ini</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="class-date-box">
+        <div class="current-day" id="todayDayName">JUMAT</div>
+        <div class="current-date" id="todayDateStr">02 Oktober 2026</div>
+        <div class="live-time" id="liveClock"><i class="fa-regular fa-clock"></i> 00:00:00 WIB</div>
+      </div>
+    </div>
+
+    <!-- STATISTIK RINGKAS ABSENSI -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon total">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <div>
+          <div class="stat-value" id="statTotal">7</div>
+          <div class="stat-label">Total Petugas Piket</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon hadir">
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div>
+          <div class="stat-value" id="statHadir">0</div>
+          <div class="stat-label">Sudah Hadir & Piket</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon izin">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <div>
+          <div class="stat-value" id="statIzin">0</div>
+          <div class="stat-label">Izin / Sakit</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon absen">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div>
+          <div class="stat-value" id="statAlpha">0</div>
+          <div class="stat-label">Belum / Tanpa Keterangan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS NAVIGASI DASHBOARD -->
+    <div class="dashboard-tabs">
+      <button class="dash-tab-btn active" id="tabPiketBtn" onclick="switchDashboardTab('piket')">
+        <i class="fa-solid fa-clipboard-check"></i> Absensi & Jadwal Piket
+      </button>
+      <button class="dash-tab-btn" id="tabDokumenBtn" onclick="switchDashboardTab('dokumen')">
+        <i class="fa-solid fa-camera"></i> Dokumentasi Foto Piket Siswa
+      </button>
+    </div>
+
+    <!-- VIEW 1: TABEL DAFTAR SISWA PIKET & ABSENSI -->
+    <div id="viewPiketSection">
+
+      <!-- DAY TABS (SENIN SAMPAI JUMAT) & TOMBOL TAMBAH SISWA (ADMIN) -->
+      <div class="day-tabs-container">
+        <div class="day-tabs-nav" id="dayTabsNav">
+          <button type="button" class="day-tab-pill active" data-day="Senin" onclick="selectDayTab('Senin')">
+            <i class="fa-solid fa-calendar-day"></i> Senin <span class="badge-count" id="countSenin">0</span>
+          </button>
+          <button type="button" class="day-tab-pill" data-day="Selasa" onclick="selectDayTab('Selasa')">
+            <i class="fa-solid fa-calendar-day"></i> Selasa <span class="badge-count" id="countSelasa">0</span>
+          </button>
+          <button type="button" class="day-tab-pill" data-day="Rabu" onclick="selectDayTab('Rabu')">
+            <i class="fa-solid fa-calendar-day"></i> Rabu <span class="badge-count" id="countRabu">0</span>
+          </button>
+          <button type="button" class="day-tab-pill" data-day="Kamis" onclick="selectDayTab('Kamis')">
+            <i class="fa-solid fa-calendar-day"></i> Kamis <span class="badge-count" id="countKamis">0</span>
+          </button>
+          <button type="button" class="day-tab-pill" data-day="Jumat" onclick="selectDayTab('Jumat')">
+            <i class="fa-solid fa-calendar-day"></i> Jumat <span class="badge-count" id="countJumat">0</span>
+          </button>
+        </div>
+
+        <!-- Tombol Tambah Siswa (Khusus Admin / Pengelola) -->
+        <div id="adminAddActionWrap">
+          <button type="button" class="btn-add-student-piket" onclick="openAddStudentModal()">
+            <i class="fa-solid fa-plus"></i> Tambah Siswa Piket
+          </button>
+        </div>
+      </div>
+
+      <!-- SISTEM KALENDER PEMILIH TANGGAL PIKET -->
+      <div
+        style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 14px 18px; margin-bottom: 20px;">
+        <div
+          style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <div style="font-size: 13.5px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 8px;">
+            <i class="fa-solid fa-calendar-days" style="color: var(--primary); font-size: 16px;"></i>
+            <span>Kalender Pemilih Tanggal Hari <strong id="currentSelectedDayTitle"
+                style="color: var(--primary);">Senin</strong>:</span>
+          </div>
+          <span style="font-size: 12px; color: var(--text-muted);"><i class="fa-regular fa-lightbulb"></i> Gunakan kalender untuk memilih tanggal spesifik hari ini</span>
+        </div>
+        <div class="date-subtabs-wrap" id="dateSubtabsWrap">
+          <!-- Diisi otomatis oleh renderDateSubtabs() -->
+        </div>
+      </div>
+
+      <!-- TOOLBAR & FILTER STATUS / SEARCH -->
+      <div class="table-toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Cari nama siswa atau NIS...">
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Semua Status</button>
+          <button class="filter-btn" data-filter="Hadir">Hadir</button>
+          <button class="filter-btn" data-filter="Izin">Izin</button>
+          <button class="filter-btn" data-filter="Sakit">Sakit</button>
+          <button class="filter-btn" data-filter="Belum">Belum Absen</button>
+        </div>
+      </div>
+
+      <!-- TABEL DAFTAR SISWA PIKET -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 50px;">No</th>
+              <th>Siswa</th>
+              <th>Hari & Tanggal Piket</th>
+              <th>Tugas Piket Siswa</th>
+              <th>Waktu Absen</th>
+              <th>Status Kehadiran</th>
+              <th style="text-align: right;" id="colActionTitle">Aksi Guru / Admin</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- Diisi dinamis oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 2: TABEL DOKUMENTASI FOTO PIKET SISWA (UNTUK GURU & ADMIN) -->
+    <div id="viewDokumenSection" style="display: none;">
+      <div
+        style="background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 18px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 style="font-size: 18px; font-weight: 800; color: var(--text-main);">
+              <i class="fa-solid fa-images" style="color: var(--primary);"></i> Galeri Dokumentasi Piket Masuk dari Kamera Siswa
+            </h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+              Dokumentasi foto asli diambil siswa dikelompokkan secara rapi berdasarkan Hari dan Tanggal piket.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button class="btn-doc-view" onclick="loadDokumentasiFromDB()" style="padding: 8px 16px;">
+              <i class="fa-solid fa-arrows-rotate"></i> Muat Ulang Data
+            </button>
+          </div>
+        </div>
+
+        <!-- KALENDER FILTER UNTUK FOTO DOKUMENTASI -->
+        <div
+          style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 13px; font-weight: 700; color: #334155;">
+              <i class="fa-solid fa-filter" style="color: var(--primary);"></i> Filter Foto per Tanggal:
+            </span>
+            <div class="calendar-picker-box" style="padding: 5px 12px; background: #fff;">
+              <i class="fa-regular fa-calendar-days" style="color: var(--primary); font-size: 14px;"></i>
+              <input type="date" id="docFilterDateInput" class="calendar-input" style="font-size: 12.5px;" title="Pilih tanggal tertentu untuk menyaring foto" onchange="filterDokumentasiByDate(this.value)">
+            </div>
+            <button type="button" class="btn-quick-date" id="btnDocFilterAll" onclick="filterDokumentasiByDate('all')" style="font-weight: 700;">
+              <i class="fa-solid fa-border-all"></i> Tampilkan Semua Tanggal
+            </button>
+          </div>
+          <div id="docSummaryBadge" style="font-size: 12px; font-weight: 700; color: #475569; background: #e2e8f0; padding: 4px 12px; border-radius: 999px;">
+            Memuat data...
+          </div>
+        </div>
+
+        <div id="dokumenGrid">
+          <!-- Diisi otomatis oleh loadDokumentasiFromDB, terkelompok berdasarkan Hari & Tanggal -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL TAMBAH SISWA PIKET (+ PLUS ICON) OLEH ADMIN -->
+  <div class="modal-overlay" id="addStudentModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-user-plus" style="color: #10b981;"></i> Tambah Siswa ke List Piket
+        </h3>
+        <button class="btn-close-modal" onclick="closeAddStudentModal()">&times;</button>
+      </div>
+      <div>
+        <!-- Pilih Siswa dari Database / Master Siswa -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">
+            Pilih Siswa <span style="color: #ef4444;">*</span>
+          </label>
+          <select id="modalAddSiswaSelect"
+            style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 600; background: #fff; outline: none;">
+            <!-- Diisi opsi siswa -->
+          </select>
+        </div>
+
+        <!-- Hari Piket (Senin - Kamis) -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">
+            Hari Piket <span style="color: #ef4444;">*</span>
+          </label>
+          <select id="modalAddHariSelect" onchange="onModalHariChanged()"
+            style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 600; background: #fff; outline: none;">
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+          </select>
+        </div>
+
+        <!-- Tanggal Piket -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">
+            Pilih Tanggal Piket <span style="color: #ef4444;">*</span>
+          </label>
+          <input type="date" id="modalAddTanggalInput"
+            style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 600; background: #fff; outline: none;">
+          <span style="font-size: 11.5px; color: #64748b; margin-top: 4px; display: block;">
+            Contoh: Setiap beda tanggal akan dipisah dalam tab tersendiri (misal Senin tgl 12 & Senin tgl 19).
+          </span>
+        </div>
+
+        <!-- Pengaturan Tugas Siswa -->
+        <div style="margin-bottom: 20px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">
+            Atur Tugas Piket Siswa <span style="color: #ef4444;">*</span>
+          </label>
+          <textarea id="modalAddTaskInput" rows="3" placeholder="Contoh: Menyapu lantai & merapikan meja guru"
+            style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; outline: none;"></textarea>
+
+          <!-- Template Tugas Cepat -->
+          <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
+            <span style="font-size: 11.5px; color: #64748b; align-self: center;">Pilihan Cepat:</span>
+            <button type="button" onclick="setQuickTask('Menyapu lantai & merapikan meja guru')"
+              style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;">Menyapu
+              Lantai</button>
+            <button type="button" onclick="setQuickTask('Mengepel lantai & membersihkan papan tulis')"
+              style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;">Mengepel
+              Lantai</button>
+            <button type="button" onclick="setQuickTask('Mengelap kaca jendela & ventilasi')"
+              style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;">Lap
+              Kaca</button>
+            <button type="button" onclick="setQuickTask('Membuang tempat sampah & rapikan spidol')"
+              style="font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; cursor: pointer;">Buang
+              Sampah</button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" onclick="closeAddStudentModal()"
+            style="padding: 10px 18px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600;">Batal</button>
+          <button type="button" onclick="saveNewStudentPiket()"
+            style="padding: 10px 22px; border-radius: 10px; border: none; background: #10b981; color: #fff; cursor: pointer; font-weight: 700;">
+            <i class="fa-solid fa-plus"></i> Simpan ke Jadwal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT TUGAS (KHUSUS ADMIN) -->
+  <div class="modal-overlay" id="editTaskModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> Setel Tugas
+          Piket Siswa</h3>
+        <button class="btn-close-modal" onclick="closeEditModal()">&times;</button>
+      </div>
+      <div>
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">Nama
+            Siswa</label>
+          <input type="text" id="modalStudentName" disabled
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600;">
+        </div>
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">Hari &
+            Tanggal Piket</label>
+          <input type="text" id="modalHariNama" disabled
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 600;">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label
+            style="font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 6px;">Deskripsi
+            Tugas Piket</label>
+          <textarea id="modalTaskInput" rows="3"
+            style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; outline: none;"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" onclick="closeEditModal()"
+            style="padding: 10px 18px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600;">Batal</button>
+          <button type="button" onclick="saveEditedTask()"
+            style="padding: 10px 20px; border-radius: 10px; border: none; background: var(--primary); color: #fff; cursor: pointer; font-weight: 700;">Simpan
+            Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW FOTO DOKUMENTASI LENGKAP -->
+  <div class="modal-overlay" id="viewPhotoModal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="photoModalTitle"><i class="fa-solid fa-camera"></i> Bukti Kamera Piket</h3>
+        <button class="btn-close-modal" onclick="closePhotoModal()">&times;</button>
+      </div>
+      <div>
+        <img id="modalPhotoImg" src=""
+          style="width: 100%; max-height: 400px; object-fit: contain; border-radius: 12px; background: #0f172a; margin-bottom: 14px;">
+        <p id="modalPhotoDesc" style="font-size: 13.5px; color: var(--text-muted);"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Supabase JS Client & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_config.js"></script>
+
+  <script>
+    // Inisialisasi Pengguna Login dari localStorage
+    let currentUser = null;
+    try {
+      const savedUser = localStorage.getItem('currentUser');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+      }
+    } catch (e) { }
+
+    // Jika belum login atau dibuka langsung, sediakan fallback profil Guru/Admin
+    if (!currentUser) {
+      currentUser = {
+        name: "Admin Piket",
+        role: "Admin",
+        email: "admin@piket.com",
+        id: 3
+      };
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    }
+
+    const isAdmin = currentUser.role === 'Admin';
+    const isGuru = currentUser.role === 'Guru';
+
+    // Update profil di navbar
+    const navNameElem = document.getElementById('navUserName');
+    if (navNameElem) navNameElem.innerText = currentUser.name || 'Pengguna';
+    const navRoleElem = document.getElementById('navUserRole');
+    if (navRoleElem) navRoleElem.innerText = currentUser.role || 'Admin';
+    const initials = (currentUser.name || 'AP').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    const navAvatarElem = document.getElementById('navAvatar');
+    if (navAvatarElem) navAvatarElem.innerText = initials;
+
+    // Sesuaikan Judul Kolom & Keterangan
+    const colActionElem = document.getElementById('colActionTitle');
+    if (colActionElem) {
+      if (isAdmin) {
+        colActionElem.innerText = 'Setel Tugas & Cek Absen';
+      } else {
+        colActionElem.innerText = 'Absensi oleh Guru';
+      }
+    }
+
+    // Variabel state tab & tanggal
+    let selectedDayTab = "Senin";
+    let selectedDateSubtab = "all"; // 'all' atau 'YYYY-MM-DD'
+    let currentFilter = "all";
+    let allDokumentasiList = []; // Cache list dokumentasi foto untuk lookup cepat
+
+    // Versi penyimpanan jadwal piket resmi
+    const STORAGE_KEY_PIKET = 'liskebita_jadwal_piket_v3';
+
+    // Bersihkan cache jadwal lama yang masih menggunakan nama dummy (seperti Bayu Prasetyo, Citra Lestari)
+    try {
+      localStorage.removeItem('liskebita_jadwal_piket_v2');
+      const v3 = localStorage.getItem(STORAGE_KEY_PIKET);
+      if (v3 && (v3.includes('BAYU') || v3.includes('CITRA') || v3.includes('Bayu'))) {
+        localStorage.removeItem(STORAGE_KEY_PIKET);
+      }
+    } catch(e) {}
+    let masterSiswaList = [
+      { id: 1, name: "AHMAD FEBRIANUR", nis: "2025.0001" },
+      { id: 2, name: "AHMAD KHAFIDZ", nis: "2025.0002" },
+      { id: 3, name: "AISYAH NAJAILA", nis: "2025.0003" },
+      { id: 4, name: "ANDINI LYSTA JULIANTI", nis: "2025.0004" },
+      { id: 5, name: "ANNISA MARDHATILLAH", nis: "2025.0005" },
+      { id: 6, name: "ANNIYU INDIRA RESAL", nis: "2025.0006" },
+      { id: 7, name: "ANUGRAH ADRIYANZAH", nis: "2025.0007" },
+      { id: 8, name: "ARIS SATRIAWAN", nis: "2025.0008" },
+      { id: 9, name: "ASSIFA NURUL HIDAYAH", nis: "2025.0009" },
+      { id: 10, name: "AULIA INDRI FEBRIYANTI", nis: "2025.0010" }
+    ];
+
+    // DATA RESMI JADWAL PIKET SISWA (Disinkronkan dengan 10 Siswa Database Supabase)
+    // 2 Siswa per hari kerja (Senin s.d. Jumat)
+    let studentsPiket = [
+      // SENIN
+      { id: 101, siswa_id: 1, name: "AHMAD FEBRIANUR", nisn: "2025.0001", task: "Menyapu lantai & merapikan meja guru", status: "Belum", time: "-", hari: "Senin", tanggal: "2026-10-12" },
+      { id: 102, siswa_id: 2, name: "AHMAD KHAFIDZ", nisn: "2025.0002", task: "Mengepel lantai & membersihkan papan tulis", status: "Belum", time: "-", hari: "Senin", tanggal: "2026-10-12" },
+
+      // SELASA
+      { id: 103, siswa_id: 3, name: "AISYAH NAJAILA", nisn: "2025.0003", task: "Menyapu lantai & mengelap kaca jendela", status: "Belum", time: "-", hari: "Selasa", tanggal: "2026-10-13" },
+      { id: 104, siswa_id: 4, name: "ANDINI LYSTA JULIANTI", nisn: "2025.0004", task: "Mengepel lantai & membuang sampah", status: "Belum", time: "-", hari: "Selasa", tanggal: "2026-10-13" },
+
+      // RABU
+      { id: 105, siswa_id: 5, name: "ANNISA MARDHATILLAH", nisn: "2025.0005", task: "Menyapu lantai depan & teras kelas", status: "Belum", time: "-", hari: "Rabu", tanggal: "2026-10-14" },
+      { id: 106, siswa_id: 6, name: "ANNIYU INDIRA RESAL", nisn: "2025.0006", task: "Mengepel lantai kelas & merapikan spidol", status: "Belum", time: "-", hari: "Rabu", tanggal: "2026-10-14" },
+
+      // KAMIS
+      { id: 107, siswa_id: 7, name: "ANUGRAH ADRIYANZAH", nisn: "2025.0007", task: "Menyapu ruang kelas & menata kursi", status: "Belum", time: "-", hari: "Kamis", tanggal: "2026-10-15" },
+      { id: 108, siswa_id: 8, name: "ARIS SATRIAWAN", nisn: "2025.0008", task: "Mengepel lantai & membersihkan ventilasi", status: "Belum", time: "-", hari: "Kamis", tanggal: "2026-10-15" },
+
+      // JUMAT
+      { id: 109, siswa_id: 9, name: "ASSIFA NURUL HIDAYAH", nisn: "2025.0009", task: "Menyapu & merapikan sudut baca kelas", status: "Belum", time: "-", hari: "Jumat", tanggal: "2026-10-16" },
+      { id: 110, siswa_id: 10, name: "AULIA INDRI FEBRIYANTI", nisn: "2025.0010", task: "Mengepel lantai & pembersihan umum akhir pekan", status: "Belum", time: "-", hari: "Jumat", tanggal: "2026-10-16" }
+    ];
+
+    // Jam Realtime
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const secs = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('liveClock').innerHTML = `<i class="fa-regular fa-clock"></i> ${hours}:${mins}:${secs} WIB`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Format Hari & Tanggal Header
+    function setDateHeaders() {
+      const now = new Date();
+      const days = ["MINGGU", "SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU"];
+      const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      document.getElementById('todayDayName').innerText = days[now.getDay()];
+      document.getElementById('todayDateStr').innerText = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+    }
+    setDateHeaders();
+
+    // Dapatkan nama hari bahasa Indonesia sekarang
+    function getTodayHariIndo() {
+      const daysIndo = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      return daysIndo[new Date().getDay()];
+    }
+
+    // Format Tanggal Indonesia (contoh: 2026-10-12 -> 12 Okt 2026)
+    function formatDateIndo(dateStr) {
+      if (!dateStr || dateStr === '-') return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const day = parseInt(parts[2], 10);
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const year = parts[0];
+      return `${day} ${months[monthIdx] || ''} ${year}`;
+    }
+
+    // Load Data Siswa & Jadwal dari Supabase / LocalStorage
+    async function loadDataFromDB() {
+      // 1. Coba ambil dari localStorage jika ada update tersimpan
+      const savedPiketLocal = localStorage.getItem(STORAGE_KEY_PIKET);
+      if (savedPiketLocal) {
+        try {
+          const parsed = JSON.parse(savedPiketLocal);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            // Pastikan data yang dimuat tidak berisi nama dummy lama
+            const hasDummy = parsed.some(s => s.name && (s.name.includes('BAYU') || s.name.includes('CITRA') || s.name.includes('Bayu')));
+            if (!hasDummy) {
+              studentsPiket = parsed;
+            }
+          }
+        } catch (e) { }
+      }
+
+      // 2. Coba sinkronisasi dengan Supabase
+      if (supabaseClient) {
+        try {
+          const { data: siswaData } = await supabaseClient.from('siswa').select('*');
+          const { data: jadwalData } = await supabaseClient.from('jadwal').select('*');
+          const { data: absensiData } = await supabaseClient.from('absensi').select('*');
+          const { data: guruData } = await supabaseClient.from('guru').select('*');
+
+          if (guruData && guruData.length > 0) {
+            const wali = guruData.find(g => (g.jabatan && g.jabatan.toLowerCase().includes('wali')) || g.id === 1);
+            if (wali && wali.nama_guru) {
+              const el = document.getElementById('waliKelasName');
+              if (el) el.innerText = wali.nama_guru;
+            }
+          }
+
+          if (siswaData && siswaData.length > 0) {
+            masterSiswaList = siswaData.map(s => ({
+              id: s.id,
+              name: s.nama_siswa,
+              nis: s.nis
+            }));
+
+            if (jadwalData && jadwalData.length > 0) {
+              const dbPiket = jadwalData.map((j, idx) => {
+                const s = siswaData.find(x => x.id === j.siswa_id) || {};
+                const a = (absensiData || []).find(x => x.siswa_id === j.siswa_id);
+                return {
+                  id: j.id || (1000 + idx),
+                  siswa_id: j.siswa_id,
+                  jadwal_id: j.id,
+                  name: s.nama_siswa || j.nama_siswa || "Siswa",
+                  nisn: s.nis || j.nis || "-",
+                  task: j.tugas || "Tugas Piket Harian",
+                  hari: j.hari_nama || "Senin",
+                  tanggal: j.tanggal || getDefaultDateForDay(j.hari_nama || "Senin"),
+                  status: a ? a.status : (j.status || "Belum"),
+                  time: a ? (a.waktu || "-") : "-"
+                };
+              });
+
+              // Gabungkan jika belum ada data lokal khusus
+              if (!savedPiketLocal && dbPiket.length > 0) {
+                studentsPiket = dbPiket;
+              }
+            }
+          }
+        } catch (e) {
+          console.warn('Load Supabase gagal, menggunakan database cache lokal:', e);
+        }
+      }
+
+      populateMasterSiswaSelect();
+      updateDayBadgeCounts();
+
+      // Atur tab hari default sesuai hari ini jika Senin-Jumat
+      const today = getTodayHariIndo();
+      if (["Senin", "Selasa", "Rabu", "Kamis", "Jumat"].includes(today)) {
+        selectedDayTab = today;
+      } else {
+        selectedDayTab = "Senin";
+      }
+
+      activateDayTabUI(selectedDayTab);
+      renderDateSubtabs();
+      renderTable();
+      loadDokumentasiFromDB();
+    }
+
+    // Helper tanggal terdekat untuk hari tertentu
+    function getDefaultDateForDay(dayName) {
+      const dayMap = { "Minggu": 0, "Senin": 1, "Selasa": 2, "Rabu": 3, "Kamis": 4, "Jumat": 5, "Sabtu": 6 };
+      const targetDay = dayMap[dayName] || 1;
+      const d = new Date();
+      const currentDay = d.getDay();
+      let diff = targetDay - currentDay;
+      d.setDate(d.getDate() + diff);
+      return d.toISOString().split('T')[0];
+    }
+
+    // Helper dapatkan nama hari dari string tanggal YYYY-MM-DD
+    function getHariFromDateStr(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return '';
+      const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      return days[d.getDay()] || '';
+    }
+
+    // Update Angka Badge pada Tab Hari (Senin - Jumat)
+    function updateDayBadgeCounts() {
+      const days = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
+      days.forEach(day => {
+        const count = studentsPiket.filter(s => (s.hari || '').toLowerCase() === day.toLowerCase()).length;
+        const elem = document.getElementById(`count${day}`);
+        if (elem) elem.innerText = count;
+      });
+    }
+
+    // Beralih Tab Hari (Senin s.d. Jumat)
+    window.selectDayTab = function (day) {
+      selectedDayTab = day;
+      selectedDateSubtab = "all"; // Reset ke semua tanggal pada hari ini
+      activateDayTabUI(day);
+      renderDateSubtabs();
+      renderTable();
+    };
+
+    function activateDayTabUI(day) {
+      document.querySelectorAll('.day-tab-pill').forEach(btn => {
+        if (btn.getAttribute('data-day') === day) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      document.getElementById('currentSelectedDayTitle').innerText = day;
+    }
+
+    // Sistem Kalender Pemilih Tanggal Piket untuk Tab Hari yang Dipilih
+    function renderDateSubtabs() {
+      const wrap = document.getElementById('dateSubtabsWrap');
+      wrap.innerHTML = '';
+
+      // Ambil daftar siswa pada hari ini
+      const studentsInDay = studentsPiket.filter(s => (s.hari || '').toLowerCase() === selectedDayTab.toLowerCase());
+
+      // 1. Box Input Kalender Interaktif
+      const calendarBox = document.createElement('div');
+      calendarBox.className = 'calendar-picker-box';
+      calendarBox.innerHTML = `
+        <i class="fa-regular fa-calendar-check" style="color: var(--primary); font-size: 15px;"></i>
+        <label style="font-size: 12px; font-weight: 700; color: #475569; margin: 0; cursor: pointer;" for="piketCalendarInput">
+          Pilih Kalender:
+        </label>
+        <input type="date" id="piketCalendarInput" class="calendar-input" value="${selectedDateSubtab !== 'all' ? selectedDateSubtab : ''}" title="Klik untuk membuka pemilih tanggal kalender">
+      `;
+
+      wrap.appendChild(calendarBox);
+
+      const calendarInput = calendarBox.querySelector('#piketCalendarInput');
+      calendarInput.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val) {
+          selectedDateSubtab = val;
+          // Cek apakah tanggal yang dipilih cocok dengan tab hari ini
+          const dayOfDate = getHariFromDateStr(val);
+          if (dayOfDate && dayOfDate.toLowerCase() !== selectedDayTab.toLowerCase()) {
+            showToast(`Perhatian: Tanggal ${formatDateIndo(val)} adalah hari ${dayOfDate}, bukan ${selectedDayTab}.`, false);
+          }
+          renderDateSubtabs();
+          renderTable();
+        }
+      });
+
+      // 2. Tombol Reset / Tampilkan Semua Tanggal Hari Ini
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `date-subtab-btn ${selectedDateSubtab === 'all' ? 'active' : ''}`;
+      allBtn.innerHTML = `
+        <i class="fa-solid fa-layer-group"></i> Semua Tanggal ${selectedDayTab}
+        <span class="date-count-tag">${studentsInDay.length}</span>
+      `;
+      allBtn.onclick = () => {
+        selectedDateSubtab = 'all';
+        renderDateSubtabs();
+        renderTable();
+      };
+      wrap.appendChild(allBtn);
+
+      // 3. Pill Tanggal Aktif Terpilih (jika pengguna memilih dari kalender)
+      if (selectedDateSubtab !== 'all') {
+        const count = studentsInDay.filter(s => s.tanggal === selectedDateSubtab).length;
+        const activeDateBadge = document.createElement('div');
+        activeDateBadge.className = 'date-subtab-btn active';
+        activeDateBadge.innerHTML = `
+          <i class="fa-solid fa-calendar-day"></i> Terpilih: <strong>${formatDateIndo(selectedDateSubtab)}</strong>
+          <span class="date-count-tag">${count} Siswa</span>
+        `;
+        wrap.appendChild(activeDateBadge);
+      }
+
+      // 4. Quick suggestions tanggal piket yang tersimpan untuk hari ini
+      const datesWithStudents = [...new Set(studentsInDay.map(s => s.tanggal).filter(Boolean))].sort();
+      if (datesWithStudents.length > 0) {
+        const quickGroup = document.createElement('div');
+        quickGroup.style = "display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: 6px;";
+        datesWithStudents.forEach(tgl => {
+          const btnQ = document.createElement('button');
+          btnQ.type = 'button';
+          const isAct = selectedDateSubtab === tgl;
+          btnQ.className = `btn-quick-date ${isAct ? 'active' : ''}`;
+          btnQ.innerHTML = `<i class="fa-regular fa-clock"></i> ${formatDateIndo(tgl)}`;
+          btnQ.onclick = () => {
+            selectedDateSubtab = tgl;
+            renderDateSubtabs();
+            renderTable();
+          };
+          quickGroup.appendChild(btnQ);
+        });
+        wrap.appendChild(quickGroup);
+      }
+    }
+
+    // Render Tabel Siswa berdasarkan Tab Hari dan Tab Tanggal
+    function renderTable() {
+      const tbody = document.getElementById('studentTableBody');
+      const searchQuery = (document.getElementById('searchInput').value || '').toLowerCase();
+      tbody.innerHTML = '';
+
+      // Filter berdasarkan Tab Hari (Senin - Kamis), Tab Tanggal, Search, dan Filter Status
+      const filtered = studentsPiket.filter(st => {
+        // 1. Tab Hari
+        const matchDay = (st.hari || '').toLowerCase() === selectedDayTab.toLowerCase();
+
+        // 2. Tab Tanggal
+        let matchDate = true;
+        if (selectedDateSubtab !== 'all') {
+          matchDate = st.tanggal === selectedDateSubtab;
+        }
+
+        // 3. Pencarian Nama / NIS
+        const matchSearch = st.name.toLowerCase().includes(searchQuery) || (st.nisn && st.nisn.toLowerCase().includes(searchQuery));
+
+        // 4. Filter Status Kehadiran
+        const matchStatus = currentFilter === 'all' || st.status === currentFilter;
+
+        return matchDay && matchDate && matchSearch && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        let msgSub = `Tidak ada siswa piket hari ${selectedDayTab}`;
+        if (selectedDateSubtab !== 'all') {
+          msgSub += ` pada tanggal ${formatDateIndo(selectedDateSubtab)}`;
+        }
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: #94a3b8;">
+              <i class="fa-regular fa-folder-open" style="font-size: 34px; margin-bottom: 8px; display: block; color: #cbd5e1;"></i>
+              ${msgSub}.
+              ${isAdmin ? `
+                <div style="margin-top: 10px;">
+                  <button type="button" class="btn-add-student-piket" onclick="openAddStudentModal()" style="font-size: 12px; padding: 8px 14px;">
+                    <i class="fa-solid fa-plus"></i> Tambah Siswa Piket Sekarang
+                  </button>
+                </div>
+              ` : `
+                <div style="font-size: 12.5px; margin-top: 6px; color: #64748b;">
+                  Pilih tab tanggal lain atau periksa tab hari lainnya.
+                </div>
+              `}
+            </td>
+          </tr>
+        `;
+        updateStats();
+        return;
+      }
+
+      filtered.forEach((st, idx) => {
+        const initials = st.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+        const tr = document.createElement('tr');
+
+        let badgeClass = 'belum';
+        let statusText = st.status;
+        if (st.status === 'Hadir') badgeClass = 'hadir';
+        else if (st.status === 'Izin') badgeClass = 'izin';
+        else if (st.status === 'Sakit') badgeClass = 'sakit';
+        else if (st.status === 'Alpha') badgeClass = 'alpha';
+
+        // Cari dokumentasi foto untuk siswa ini
+        const studentDocs = allDokumentasiList.filter(d => {
+          const matchId = (d.siswa_id && st.siswa_id && String(d.siswa_id) === String(st.siswa_id));
+          const matchName = d.siswa_name && st.name && d.siswa_name.trim().toLowerCase() === st.name.trim().toLowerCase();
+          const matchNIS = d.nis && st.nisn && String(d.nis) === String(st.nisn);
+          return matchId || matchName || matchNIS;
+        });
+
+        // Prioritaskan dokumen yang tanggalnya sama dengan jadwal piket baris ini
+        const studentDoc = studentDocs.find(d => !d.tanggal || !st.tanggal || d.tanggal === st.tanggal) || studentDocs[0];
+
+        const docBtnHtml = studentDoc ? `
+          <div style="margin-top: 6px;">
+            <button type="button" class="btn-view-doc-thumb" onclick="openPhotoModal('${studentDoc.foto}', '${studentDoc.siswa_name} - ${studentDoc.tugas} (${formatDateIndo(studentDoc.tanggal)})')" title="Klik untuk melihat bukti foto kamera siswa (${studentDocs.length} foto tersedia)">
+              <i class="fa-solid fa-camera"></i> Lihat Bukti Foto ${studentDocs.length > 1 ? `<span style="background: #2563eb; color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10px;">${studentDocs.length}</span>` : ''}
+            </button>
+          </div>
+        ` : `
+          <div style="font-size: 11px; color: #94a3b8; margin-top: 5px; display: inline-flex; align-items: center; gap: 4px;">
+            <i class="fa-regular fa-image"></i> Belum ada foto
+          </div>
+        `;
+
+        // Kolom Aksi Guru / Admin (Admin dapat menandai Sudah Hadir/Piket maupun Belum Absen/Batal Piket)
+        let actionButtons = `
+          <div class="status-actions" style="justify-content: flex-end;">
+            <button class="btn-action-status ${st.status === 'Hadir' ? 'active-hadir' : ''}" onclick="updateStatus(${st.id}, 'Hadir')" title="Tandai Sudah Hadir & Piket">H</button>
+            <button class="btn-action-status ${st.status === 'Izin' ? 'active-izin' : ''}" onclick="updateStatus(${st.id}, 'Izin')" title="Tandai Izin">I</button>
+            <button class="btn-action-status ${st.status === 'Sakit' ? 'active-sakit' : ''}" onclick="updateStatus(${st.id}, 'Sakit')" title="Tandai Sakit">S</button>
+            <button class="btn-action-status ${st.status === 'Alpha' ? 'active-alpha' : ''}" onclick="updateStatus(${st.id}, 'Alpha')" title="Tandai Alpha">A</button>
+            <button class="btn-action-status ${st.status === 'Belum' ? 'active-belum' : ''}" onclick="updateStatus(${st.id}, 'Belum')" title="Tandai Belum Absen / Belum Piket (B)">B</button>
+            ${isAdmin ? `
+              <button class="btn-edit-task" onclick="openEditTaskModal(${st.id})" title="Atur Tugas Siswa">
+                <i class="fa-solid fa-pen"></i> Tugas
+              </button>
+              <button class="btn-delete-piket" onclick="deleteStudentPiket(${st.id})" title="Hapus dari List">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            ` : ''}
+          </div>
+        `;
+
+        tr.innerHTML = `
+          <td><strong>${idx + 1}</strong></td>
+          <td>
+            <div class="student-info">
+              <div class="student-avatar">${initials}</div>
+              <div>
+                <div class="student-name">${st.name}</div>
+                <div class="student-nisn">NIS: ${st.nisn}</div>
+                ${docBtnHtml}
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="font-weight: 700; color: #1e293b; font-size: 13px;">${st.hari}</div>
+            <div style="font-size: 11.5px; color: #64748b;">
+              <i class="fa-regular fa-calendar-check" style="color: var(--primary);"></i> ${formatDateIndo(st.tanggal)}
+            </div>
+          </td>
+          <td>
+            <span class="task-tag"><i class="fa-solid fa-sparkles" style="color: #f59e0b;"></i> ${st.task}</span>
+          </td>
+          <td style="color: #64748b; font-weight: 500;">
+            ${st.time || '-'}
+          </td>
+          <td>
+            <span class="status-badge ${badgeClass}">
+              <i class="fa-solid fa-circle" style="font-size: 8px;"></i>
+              ${statusText === 'Belum' ? 'Belum Absen' : statusText}
+            </span>
+          </td>
+          <td style="text-align: right;">
+            ${actionButtons}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateStats();
+    }
+
+    // Isi Dropdown Siswa Master pada Modal Tambah Siswa
+    function populateMasterSiswaSelect() {
+      const select = document.getElementById('modalAddSiswaSelect');
+      if (!select) return;
+      select.innerHTML = '';
+      masterSiswaList.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.innerText = `${s.name} (${s.nis})`;
+        select.appendChild(opt);
+      });
+    }
+
+    // MODAL TAMBAH SISWA (+ PLUS) OLEH ADMIN
+    window.openAddStudentModal = function () {
+      populateMasterSiswaSelect();
+      document.getElementById('modalAddHariSelect').value = selectedDayTab;
+      document.getElementById('modalAddTanggalInput').value = getDefaultDateForDay(selectedDayTab);
+      document.getElementById('modalAddTaskInput').value = 'Menyapu lantai & merapikan meja guru';
+      document.getElementById('addStudentModal').classList.add('active');
+    };
+
+    window.closeAddStudentModal = function () {
+      document.getElementById('addStudentModal').classList.remove('active');
+    };
+
+    window.onModalHariChanged = function () {
+      const hari = document.getElementById('modalAddHariSelect').value;
+      document.getElementById('modalAddTanggalInput').value = getDefaultDateForDay(hari);
+    };
+
+    window.setQuickTask = function (taskStr) {
+      document.getElementById('modalAddTaskInput').value = taskStr;
+    };
+
+    // Simpan Siswa Baru ke Jadwal Piket
+    window.saveNewStudentPiket = async function () {
+      const siswaId = parseInt(document.getElementById('modalAddSiswaSelect').value, 10);
+      const hari = document.getElementById('modalAddHariSelect').value;
+      const tanggal = document.getElementById('modalAddTanggalInput').value;
+      const task = document.getElementById('modalAddTaskInput').value.trim();
+
+      if (!tanggal) {
+        showToast('Silakan tentukan tanggal piket siswa!');
+        return;
+      }
+      if (!task) {
+        showToast('Silakan isi tugas piket siswa!');
+        return;
+      }
+
+      const selectedStudent = masterSiswaList.find(s => s.id === siswaId) || { name: 'Siswa Piket', nis: '-' };
+
+      const newPiketItem = {
+        id: Date.now(),
+        siswa_id: siswaId,
+        jadwal_id: null,
+        name: selectedStudent.name,
+        nisn: selectedStudent.nis,
+        task: task,
+        hari: hari,
+        tanggal: tanggal,
+        status: "Belum",
+        time: "-"
+      };
+
+      studentsPiket.push(newPiketItem);
+
+      // Simpan ke localStorage
+      localStorage.setItem(STORAGE_KEY_PIKET, JSON.stringify(studentsPiket));
+
+      // Simpan ke Supabase jika ada koneksi
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient.from('jadwal').insert([{
+            siswa_id: siswaId,
+            hari_nama: hari,
+            tugas: task,
+            tanggal: tanggal
+          }]).select();
+          if (data && data[0]) {
+            newPiketItem.jadwal_id = data[0].id;
+          }
+        } catch (e) {
+          console.warn('Simpan ke Supabase gagal, tersimpan lokal:', e);
+        }
+      }
+
+      closeAddStudentModal();
+      updateDayBadgeCounts();
+
+      // Alihkan tab hari ke hari yang baru ditambahkan
+      selectedDayTab = hari;
+      selectedDateSubtab = tanggal;
+      activateDayTabUI(hari);
+      renderDateSubtabs();
+      renderTable();
+
+      showToast(`Berhasil menambahkan ${selectedStudent.name} ke piket hari ${hari} (${formatDateIndo(tanggal)})!`, true);
+    };
+
+    // Hapus Siswa dari List Piket
+    window.deleteStudentPiket = async function (id) {
+      const item = studentsPiket.find(s => s.id === id);
+      if (!item) return;
+
+      if (!confirm(`Hapus ${item.name} dari jadwal piket hari ${item.hari} (${formatDateIndo(item.tanggal)})?`)) {
+        return;
+      }
+
+      studentsPiket = studentsPiket.filter(s => s.id !== id);
+      localStorage.setItem(STORAGE_KEY_PIKET, JSON.stringify(studentsPiket));
+
+      if (supabaseClient && item.jadwal_id) {
+        try {
+          await supabaseClient.from('jadwal').delete().eq('id', item.jadwal_id);
+        } catch (e) { }
+      }
+
+      updateDayBadgeCounts();
+      renderDateSubtabs();
+      renderTable();
+      showToast(`Jadwal piket untuk ${item.name} telah dihapus.`);
+    };
+
+    // MODAL EDIT TUGAS OLEH ADMIN
+    let currentEditStudentId = null;
+    window.openEditTaskModal = function (id) {
+      const student = studentsPiket.find(s => s.id === id);
+      if (!student) return;
+
+      currentEditStudentId = id;
+      document.getElementById('modalStudentName').value = student.name;
+      document.getElementById('modalHariNama').value = `${student.hari}, ${formatDateIndo(student.tanggal)}`;
+      document.getElementById('modalTaskInput').value = student.task;
+      document.getElementById('editTaskModal').classList.add('active');
+    };
+
+    window.closeEditModal = function () {
+      document.getElementById('editTaskModal').classList.remove('active');
+      currentEditStudentId = null;
+    };
+
+    window.saveEditedTask = async function () {
+      const newTask = document.getElementById('modalTaskInput').value.trim();
+      if (!newTask) {
+        showToast('Deskripsi tugas piket tidak boleh kosong!');
+        return;
+      }
+
+      const student = studentsPiket.find(s => s.id === currentEditStudentId);
+      if (student) {
+        student.task = newTask;
+        localStorage.setItem(STORAGE_KEY_PIKET, JSON.stringify(studentsPiket));
+
+        if (supabaseClient && student.jadwal_id) {
+          try {
+            await supabaseClient
+              .from('jadwal')
+              .update({ tugas: newTask })
+              .eq('id', student.jadwal_id);
+          } catch (e) {
+            console.warn('Gagal update tugas di Supabase:', e);
+          }
+        }
+
+        closeEditModal();
+        renderTable();
+        showToast(`Tugas piket untuk ${student.name} berhasil diperbarui!`, true);
+      }
+    };
+
+    // Update Status Kehadiran (Guru / Admin)
+    window.updateStatus = async function (id, newStatus) {
+      const student = studentsPiket.find(s => s.id === id);
+      if (student) {
+        student.status = newStatus;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        student.time = (newStatus === 'Hadir' || newStatus === 'Izin' || newStatus === 'Sakit') ? `${hh}:${mm} WIB` : '-';
+
+        localStorage.setItem(STORAGE_KEY_PIKET, JSON.stringify(studentsPiket));
+
+        // Simpan ke Supabase jika online
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from('absensi').insert([{
+              siswa_id: student.siswa_id || student.id,
+              tanggal: student.tanggal || new Date().toISOString().split('T')[0],
+              status: newStatus,
+              waktu: student.time,
+              keterangan: `Diperbarui oleh ${currentUser.role} (${currentUser.name})`
+            }]);
+          } catch (e) { }
+        }
+
+        renderTable();
+        showToast(`Status ${student.name} berhasil diubah menjadi: ${newStatus}`);
+      }
+    };
+
+    // Hitung Kartu Statistik Absensi
+    function updateStats() {
+      // Hitung sesuai filter hari & tanggal yang sedang aktif
+      const filtered = studentsPiket.filter(st => {
+        const matchDay = (st.hari || '').toLowerCase() === selectedDayTab.toLowerCase();
+        let matchDate = true;
+        if (selectedDateSubtab !== 'all') {
+          matchDate = st.tanggal === selectedDateSubtab;
+        }
+        return matchDay && matchDate;
+      });
+
+      const total = filtered.length;
+      const hadir = filtered.filter(s => s.status === 'Hadir').length;
+      const izin = filtered.filter(s => s.status === 'Izin' || s.status === 'Sakit').length;
+      const alpha = filtered.filter(s => s.status === 'Alpha' || s.status === 'Belum').length;
+
+      document.getElementById('statTotal').innerText = total;
+      document.getElementById('statHadir').innerText = hadir;
+      document.getElementById('statIzin').innerText = izin;
+      document.getElementById('statAlpha').innerText = alpha;
+    }
+
+    // TABS SWITCHER (ABSENSI & JADWAL vs DOKUMENTASI FOTO)
+    window.switchDashboardTab = function (tab) {
+      const tabPiket = document.getElementById('tabPiketBtn');
+      const tabDokumen = document.getElementById('tabDokumenBtn');
+      const viewPiket = document.getElementById('viewPiketSection');
+      const viewDokumen = document.getElementById('viewDokumenSection');
+
+      if (tab === 'piket') {
+        tabPiket.classList.add('active');
+        tabDokumen.classList.remove('active');
+        viewPiket.style.display = 'block';
+        viewDokumen.style.display = 'none';
+      } else {
+        tabDokumen.classList.add('active');
+        tabPiket.classList.remove('active');
+        viewPiket.style.display = 'none';
+        viewDokumen.style.display = 'block';
+        loadDokumentasiFromDB();
+      }
+    };
+
+    // State filter tanggal khusus tampilan dokumentasi foto
+    let selectedDocDateFilter = 'all';
+
+    window.filterDokumentasiByDate = function (dateVal) {
+      selectedDocDateFilter = dateVal || 'all';
+      const inputEl = document.getElementById('docFilterDateInput');
+      const allBtnEl = document.getElementById('btnDocFilterAll');
+      if (inputEl) {
+        inputEl.value = (dateVal !== 'all') ? dateVal : '';
+      }
+      if (allBtnEl) {
+        if (dateVal === 'all') {
+          allBtnEl.classList.add('active');
+        } else {
+          allBtnEl.classList.remove('active');
+        }
+      }
+      renderDokumentasiGrid();
+    };
+
+    // MEMUAT DOKUMENTASI DARI DATABASE SUPABASE KE GRID
+    window.loadDokumentasiFromDB = async function () {
+      const grid = document.getElementById('dokumenGrid');
+      grid.innerHTML = '<div style="color: #64748b; padding: 20px;"><i class="fa-solid fa-spinner fa-spin"></i> Mengambil foto dokumentasi dari database...</div>';
+
+      let items = [];
+
+      if (supabaseClient) {
+        try {
+          const { data } = await supabaseClient
+            .from('kegiatan')
+            .select('*, siswa(id, nama_siswa, nis)')
+            .order('id', { ascending: false });
+
+          if (data && data.length > 0) {
+            items = data.map(k => ({
+              id: k.id,
+              siswa_id: k.siswa_id || (k.siswa ? k.siswa.id : null),
+              siswa_name: k.siswa ? k.siswa.nama_siswa : 'Siswa Piket',
+              nis: k.siswa ? k.siswa.nis : '',
+              tugas: k.pilih_tugas || 'Tugas Piket',
+              foto: k.foto,
+              tanggal: k.tanggal,
+              waktu: k.created_at ? new Date(k.created_at).toLocaleTimeString('id-ID') : 'Hari ini',
+              catatan: k.catatan
+            }));
+          }
+        } catch (e) {
+          console.warn('Gagal load kegiatan DB:', e);
+        }
+      }
+
+      if (items.length === 0) {
+        const localDocs = JSON.parse(localStorage.getItem('piket_dokumen_list') || '[]');
+        items = localDocs;
+      }
+
+      allDokumentasiList = items;
+      // Perbarui tombol bukti foto di tabel jadwal jika sedang aktif
+      renderTable();
+      renderDokumentasiGrid();
+    };
+
+    // RENDER GRID DOKUMENTASI FOTO (DIKELOMPOKKAN BERDASARKAN HARI & TANGGAL)
+    function renderDokumentasiGrid() {
+      const grid = document.getElementById('dokumenGrid');
+      const badge = document.getElementById('docSummaryBadge');
+
+      if (!grid) return;
+
+      if (allDokumentasiList.length === 0) {
+        grid.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: #94a3b8;">
+            <i class="fa-solid fa-camera-slash" style="font-size: 36px; margin-bottom: 12px; display: block;"></i>
+            Belum ada dokumentasi piket yang dikirim oleh siswa. Siswa dapat mengambil foto langsung di halaman siswa.
+          </div>
+        `;
+        if (badge) badge.innerText = '0 Foto Masuk';
+        return;
+      }
+
+      // Filter berdasarkan pilihan kalender tanggal (jika dipilih selain 'all')
+      const itemsToDisplay = (selectedDocDateFilter === 'all')
+        ? allDokumentasiList
+        : allDokumentasiList.filter(item => item.tanggal === selectedDocDateFilter);
+
+      if (badge) {
+        badge.innerText = `${itemsToDisplay.length} dari ${allDokumentasiList.length} Foto Masuk`;
+      }
+
+      if (itemsToDisplay.length === 0) {
+        grid.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: #94a3b8;">
+            <i class="fa-regular fa-calendar-xmark" style="font-size: 36px; margin-bottom: 12px; display: block; color: #cbd5e1;"></i>
+            Tidak ada foto dokumentasi piket pada tanggal <strong>${formatDateIndo(selectedDocDateFilter)}</strong>.
+            <div style="margin-top: 10px;">
+              <button type="button" class="btn-quick-date" onclick="filterDokumentasiByDate('all')">
+                <i class="fa-solid fa-border-all"></i> Lihat Semua Foto Dokumentasi
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Kelompokkan dokumentasi berdasarkan Hari & Tanggal secara rapi
+      const groups = {};
+      itemsToDisplay.forEach(item => {
+        const tgl = item.tanggal || 'Tanpa Tanggal';
+        const hari = getHariFromDateStr(tgl) || 'Piket';
+        const groupKey = `${hari}, ${formatDateIndo(tgl)}`;
+        if (!groups[groupKey]) {
+          groups[groupKey] = {
+            hari: hari,
+            tanggal: tgl,
+            title: groupKey,
+            items: []
+          };
+        }
+        groups[groupKey].items.push(item);
+      });
+
+      grid.innerHTML = '';
+
+      Object.values(groups).forEach(grp => {
+        const groupSection = document.createElement('div');
+        groupSection.style = "margin-bottom: 30px;";
+
+        const groupHeader = document.createElement('div');
+        groupHeader.style = "display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; flex-wrap: wrap; gap: 8px;";
+        groupHeader.innerHTML = `
+          <div style="font-size: 15px; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+            <span style="background: #eff6ff; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 13px;">
+              <i class="fa-solid fa-calendar-day"></i> Hari ${grp.hari}
+            </span>
+            <span>Tanggal: ${formatDateIndo(grp.tanggal)}</span>
+          </div>
+          <span style="font-size: 12px; font-weight: 700; color: #64748b; background: #f1f5f9; padding: 3px 10px; border-radius: 999px;">
+            <i class="fa-solid fa-images"></i> ${grp.items.length} Foto Dokumentasi
+          </span>
+        `;
+        groupSection.appendChild(groupHeader);
+
+        const cardGrid = document.createElement('div');
+        cardGrid.style = "display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;";
+
+        grp.items.forEach(item => {
+          const card = document.createElement('div');
+          card.style = "background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; flex-direction: column;";
+
+          // Tombol Hapus khusus Admin
+          const deleteBtnHtml = isAdmin ? `
+            <button type="button" class="btn-delete-doc" onclick="deleteDokumentasiFoto(${item.id})" title="Hapus foto dokumentasi ini dari database">
+              <i class="fa-solid fa-trash-can"></i> Hapus Foto
+            </button>
+          ` : '';
+
+          card.innerHTML = `
+            <div style="height: 180px; background: #0f172a; position: relative; cursor: pointer;" onclick="openPhotoModal('${item.foto}', '${item.siswa_name} - ${item.tugas} (${grp.hari}, ${formatDateIndo(item.tanggal)})')">
+              <img src="${item.foto}" alt="Bukti Piket" style="width: 100%; height: 100%; object-fit: cover;">
+              <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">
+                <i class="fa-solid fa-expand"></i> Perbesar
+              </span>
+            </div>
+            <div style="padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="font-weight: 700; font-size: 14px; color: #0f172a;">${item.siswa_name}</div>
+                <div style="font-size: 12.5px; color: var(--primary); font-weight: 600; margin-top: 2px;">
+                  <i class="fa-solid fa-broom"></i> ${item.tugas}
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0;">
+                  <span><i class="fa-regular fa-clock"></i> ${item.waktu || ''}</span>
+                  <span><i class="fa-solid fa-shield-check" style="color: #10b981;"></i> Kamera Siswa</span>
+                </div>
+              </div>
+              ${deleteBtnHtml ? `<div style="margin-top: 12px; display: flex; justify-content: flex-end;">${deleteBtnHtml}</div>` : ''}
+            </div>
+          `;
+          cardGrid.appendChild(card);
+        });
+
+        groupSection.appendChild(cardGrid);
+        grid.appendChild(groupSection);
+      });
+    }
+
+    // FUNGSI ADMIN UNTUK MENGHAPUS FOTO DOKUMENTASI DARI DATABASE
+    // Jika foto dihapus, status kehadiran siswa terkait otomatis diubah menjadi 'Belum' (belum absen/belum piket)
+    window.deleteDokumentasiFoto = async function (id) {
+      if (!isAdmin) {
+        showToast('Hanya Admin yang memiliki hak akses menghapus foto dokumentasi.');
+        return;
+      }
+
+      // Ambil data item foto yang akan dihapus untuk mengidentifikasi siswa & tanggal piketnya
+      const targetDoc = allDokumentasiList.find(d => d.id === id);
+
+      if (!confirm(`Apakah Anda yakin ingin menghapus foto dokumentasi ${targetDoc ? targetDoc.siswa_name : 'ini'} secara permanen?\n\nPerhatian: Status kehadiran siswa ini akan otomatis dikembalikan menjadi 'Belum Absen' dan tidak terhitung sudah piket.`)) {
+        return;
+      }
+
+      try {
+        if (supabaseClient && id) {
+          const { error } = await supabaseClient
+            .from('kegiatan')
+            .delete()
+            .eq('id', id);
+
+          if (error) {
+            console.error('Error delete Supabase kegiatan:', error);
+            showToast('Gagal menghapus data dari Supabase: ' + error.message);
+            return;
+          }
+        }
+
+        // Hapus dari cache localStorage jika ada
+        let localDocs = JSON.parse(localStorage.getItem('piket_dokumen_list') || '[]');
+        localDocs = localDocs.filter(d => d.id !== id);
+        localStorage.setItem('piket_dokumen_list', JSON.stringify(localDocs));
+
+        // Kembalikan kehadiran siswa terkait menjadi 'Belum' (Belum Absen / Belum Piket)
+        if (targetDoc) {
+          let updatedAny = false;
+          studentsPiket.forEach(s => {
+            const matchId = (s.siswa_id && targetDoc.siswa_id && String(s.siswa_id) === String(targetDoc.siswa_id));
+            const matchName = s.name && targetDoc.siswa_name && s.name.trim().toLowerCase() === targetDoc.siswa_name.trim().toLowerCase();
+            const matchNIS = s.nisn && targetDoc.nis && String(s.nisn) === String(targetDoc.nis);
+            const matchDate = !targetDoc.tanggal || !s.tanggal || targetDoc.tanggal === s.tanggal;
+
+            if ((matchId || matchName || matchNIS) && matchDate) {
+              s.status = 'Belum';
+              s.time = '-';
+              updatedAny = true;
+            }
+          });
+
+          if (updatedAny) {
+            localStorage.setItem(STORAGE_KEY_PIKET, JSON.stringify(studentsPiket));
+
+            // Perbarui juga ke Supabase absensi jika terkoneksi
+            if (supabaseClient) {
+              try {
+                await supabaseClient.from('absensi').insert([{
+                  siswa_id: targetDoc.siswa_id,
+                  tanggal: targetDoc.tanggal || new Date().toISOString().split('T')[0],
+                  status: 'Belum',
+                  waktu: '-',
+                  keterangan: 'Foto bukti dihapus oleh Admin'
+                }]);
+              } catch (e) { }
+            }
+          }
+        }
+
+        showToast('Foto bukti piket dihapus. Kehadiran siswa diubah menjadi Belum Absen!', true);
+        loadDokumentasiFromDB();
+        renderTable();
+        updateStats();
+      } catch (err) {
+        console.error(err);
+        showToast('Terjadi kesalahan saat menghapus foto.');
+      }
+    };
+
+    // MODAL PREVIEW FOTO
+    window.openPhotoModal = function (src, desc) {
+      document.getElementById('modalPhotoImg').src = src;
+      document.getElementById('modalPhotoDesc').innerText = desc;
+      document.getElementById('viewPhotoModal').classList.add('active');
+    };
+
+    window.closePhotoModal = function () {
+      document.getElementById('viewPhotoModal').classList.remove('active');
+    };
+
+    // Filter Buttons Status
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        renderTable();
+      });
+    });
+
+    // Search input listener
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+
+    // Toast Alert
+    const toast = document.getElementById('toast');
+    function showToast(msg, isSuccess = false) {
+      toast.innerText = msg;
+      toast.className = 'toast show' + (isSuccess ? ' success' : '');
+      setTimeout(() => {
+        toast.className = 'toast';
+      }, 3000);
+    }
+
+    // Role Permissions: Tombol Tambah Siswa hanya tampil untuk Admin
+    if (!isAdmin) {
+      const addWrap = document.getElementById('adminAddActionWrap');
+      if (addWrap) {
+        addWrap.innerHTML = `
+          <span style="font-size: 12.5px; color: #475569; font-weight: 600; background: #f1f5f9; padding: 7px 12px; border-radius: 10px;">
+            <i class="fa-solid fa-eye" style="color: var(--primary);"></i> Mode Guru: Memantau & Absensi
+          </span>
+        `;
+      }
+    }
+
+    // Inisialisasi awal
+    loadDataFromDB();
+  </script>
+</body>
+
+</html>

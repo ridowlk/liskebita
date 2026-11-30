@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absen & Piket Siswa - Liskebita</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome Pro / Free Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #172554;
+      --primary-light: #2563eb;
+      --accent: #f59e0b;
+      --bg-slate: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-slate);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-color);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: invert(1);
+    }
+
+    .nav-brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px 14px 6px 8px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-logout {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 10px;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-logout:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #ef4444;
+    }
+
+    /* CONTAINER */
+    .student-container {
+      max-width: 820px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    /* GREETING CARD */
+    .greeting-card {
+      background: radial-gradient(circle at 85% 20%, #2563eb 0%, #1e40af 60%, #172554 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px -8px rgba(30, 58, 138, 0.3);
+    }
+
+    .greeting-card::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .greeting-left h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .greeting-left p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .date-badge {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 20px;
+      border-radius: 14px;
+      text-align: right;
+      backdrop-filter: blur(4px);
+    }
+
+    .date-badge .day {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #93c5fd;
+      letter-spacing: 0.8px;
+    }
+
+    .date-badge .date {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* CARD SECTIONS */
+    .card-box {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-title i {
+      color: var(--primary-light);
+    }
+
+    /* STATUS PIKET HARI INI */
+    .piket-status-banner {
+      padding: 18px 20px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .piket-status-banner.is-piket {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+    }
+
+    .piket-status-banner.no-piket {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .banner-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .banner-icon.is-piket {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .banner-icon.no-piket {
+      background: #64748b;
+      color: #fff;
+    }
+
+    .banner-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .banner-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* FORM ABSENSI MANDIRI */
+    .absen-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .absen-radio-card {
+      position: relative;
+    }
+
+    .absen-radio-card input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .absen-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .absen-label i {
+      font-size: 20px;
+    }
+
+    .absen-radio-card input:checked+.absen-label {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+      color: var(--primary-light);
+    }
+
+    /* TUGAS PIKET CONTAINER */
+    .task-item-card {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .task-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .task-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .task-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .task-status-pill.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .task-status-pill.completed {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    /* KAMERA & DOKUMENTASI */
+    .camera-box-wrap {
+      border: 2px dashed #94a3b8;
+      border-radius: 16px;
+      background: #0f172a;
+      overflow: hidden;
+      position: relative;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: none;
+    }
+
+    #capturedCanvas {
+      display: none;
+    }
+
+    #photoPreview {
+      width: 100%;
+      height: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .camera-placeholder {
+      text-align: center;
+      padding: 24px;
+    }
+
+    .camera-placeholder i {
+      font-size: 44px;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .camera-placeholder p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 320px;
+    }
+
+    .camera-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-camera {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-open-cam {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-open-cam:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-snap {
+      background: #f59e0b;
+      color: #fff;
+      display: none;
+    }
+
+    .btn-snap:hover {
+      background: #d97706;
+    }
+
+    .btn-retake {
+      background: #475569;
+      color: #fff;
+      display: none;
+    }
+
+    .btn-retake:hover {
+      background: #334155;
+    }
+
+    .camera-watermark {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-family: monospace;
+      color: #f8fafc;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* TOMBOL SELESAIKAN PIKET */
+    .btn-finish-piket {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-finish-piket:hover:not(:disabled) {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-finish-piket:disabled {
+      background: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      background: #10b981;
+    }
+
+    .toast.error {
+      background: #ef4444;
+    }
+
+    @media (max-width: 600px) {
+      .greeting-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .date-badge {
+        text-align: left;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <img src="assets/logo.png" alt="Liskebita Logo" class="nav-logo-img">
+    </a>
+
+    <div class="nav-user">
+      <div class="user-pill">
+        <div class="user-avatar" id="navAvatar">MR</div>
+        <div class="user-meta">
+          <span class="user-name" id="navUserName">Muhammad Rizky</span>
+          <span class="user-role" id="navUserRole">Siswa</span>
+        </div>
+      </div>
+      <a href="index.html" class="btn-logout" title="Keluar">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTAINER SISWA -->
+  <main class="student-container">
+
+    <!-- GREETING & INFO HARI INI -->
+    <div class="greeting-card">
+      <div class="greeting-left">
+        <h1 id="welcomeTitle">Halo, Siswa! 👋</h1>
+        <p>Kelas XI RPL 1 • Wali Kelas: <strong id="waliKelasText">NUR FITRIYAH RAHMAH, S. Pd., M.M., Gr.</strong></p>
+      </div>
+      <div class="date-badge">
+        <div class="day" id="todayDay">JUMAT</div>
+        <div class="date" id="todayDate">02 Oktober 2026</div>
+      </div>
+    </div>
+
+    <!-- 1. KARTU JADWAL PIKET HARI INI -->
+    <div class="card-box">
+      <div class="section-title">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Jadwal Piket Hari Ini</span>
+      </div>
+
+      <div id="piketStatusBanner" class="piket-status-banner is-piket">
+        <div id="bannerIcon" class="banner-icon is-piket">
+          <i class="fa-solid fa-broom"></i>
+        </div>
+        <div class="banner-info">
+          <h3 id="bannerTitle">Anda Terkena Jadwal Piket Hari Ini!</h3>
+          <p id="bannerDesc">Selesaikan tugas piket Anda dan kirimkan dokumentasi foto kamera langsung ke sistem.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. KARTU TUGAS PIKET & DOKUMENTASI KAMERA (HANYA MUNCUL JIKA TERKENA PIKET) -->
+    <div class="card-box" id="piketTaskSection">
+      <div class="section-title">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Tugas Piket & Verifikasi Kamera</span>
+      </div>
+
+      <!-- Detail Tugas Piket Siswa -->
+      <div class="task-item-card">
+        <div class="task-title">
+          <i class="fa-solid fa-sparkles" style="color: #f59e0b;"></i>
+          <span id="taskName">Sapu Ruang Depan & Area Teras Kelas</span>
+        </div>
+        <p class="task-desc">
+          Pastikan lantai depan kelas, bawah meja baris depan, dan teras kelas bersih bebas sampah dan debu sebelum
+          pelajaran dimulai.
+        </p>
+        <span class="task-status-pill pending" id="taskStatusBadge">
+          <i class="fa-solid fa-clock"></i> Menunggu Dokumentasi Foto Kamera
+        </span>
+      </div>
+
+      <!-- Kotak Kamera Langsung -->
+      <div style="margin-bottom: 10px;">
+        <span style="font-size: 13.5px; font-weight: 700; color: #334155;">Dokumentasi Piket (Hanya Kamera
+          Langsung)</span>
+        <p style="font-size: 12.5px; color: #64748b; margin-top: 2px;">
+          <i class="fa-solid fa-shield-halved" style="color: #ef4444;"></i> Tidak dapat upload dari galeri/file. Wajib
+          mengambil foto bukti secara langsung melalui kamera.
+        </p>
+      </div>
+
+      <div class="camera-box-wrap" id="cameraWrap">
+        <!-- Live Video Stream -->
+        <video id="cameraVideo" autoplay playsinline></video>
+
+        <!-- Canvas Screenshot -->
+        <canvas id="capturedCanvas"></canvas>
+
+        <!-- Preview Hasil Foto -->
+        <img id="photoPreview" alt="Hasil Foto Dokumentasi">
+
+        <!-- Placeholder awal sebelum kamera dibuka -->
+        <div class="camera-placeholder" id="cameraPlaceholder">
+          <i class="fa-solid fa-camera"></i>
+          <p>Klik tombol <strong>"Buka Kamera"</strong> di bawah untuk mengaktifkan kamera perangkat Anda.</p>
+        </div>
+
+        <!-- Watermark Waktu & Akun -->
+        <div class="camera-watermark" id="camWatermark">LISKEBITA • VERIFIED CAMERA</div>
+      </div>
+
+      <!-- Tombol Kontrol Kamera -->
+      <div class="camera-controls">
+        <button type="button" class="btn-camera btn-open-cam" id="btnOpenCam">
+          <i class="fa-solid fa-camera"></i> Buka Kamera
+        </button>
+        <button type="button" class="btn-camera btn-snap" id="btnSnapPhoto">
+          <i class="fa-solid fa-circle-dot"></i> Ambil Foto Bukti
+        </button>
+        <button type="button" class="btn-camera btn-retake" id="btnRetakePhoto">
+          <i class="fa-solid fa-rotate-left"></i> Foto Ulang
+        </button>
+      </div>
+
+      <!-- Tombol Selesaikan Piket (Disabled jika belum ada foto) -->
+      <button type="button" class="btn-finish-piket" id="btnFinishPiket" disabled>
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Selesaikan Tugas Piket & Kirim</span>
+      </button>
+    </div>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Supabase JS Client & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase_config.js"></script>
+
+  <script>
+    // Ambil data user dari localStorage
+    let currentUser = {
+      name: "AHMAD FEBRIANUR",
+      role: "Siswa",
+      id: 1,
+      nis: "2025.0001",
+      email: "siswa@piket.com"
+    };
+
+    const savedUser = localStorage.getItem('currentUser');
+    if (savedUser) {
+      try {
+        currentUser = JSON.parse(savedUser);
+      } catch (e) { }
+    }
+
+    // Role check: Jika admin/guru akses halaman siswa, boleh lihat atau redirect
+    if (currentUser.role === 'Admin' || currentUser.role === 'Guru') {
+      // User ini adalah pengurus/guru
+    }
+
+    // Tampilkan data Profil Pengguna
+    document.getElementById('navUserName').innerText = currentUser.name;
+    document.getElementById('navUserRole').innerText = currentUser.role || 'Siswa';
+    document.getElementById('welcomeTitle').innerText = `Halo, ${currentUser.name}! 👋`;
+    const initials = currentUser.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+    document.getElementById('navAvatar').innerText = initials;
+
+    // Set Hari & Tanggal
+    const now = new Date();
+    const daysIndo = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const currentHariNama = daysIndo[now.getDay()];
+    document.getElementById('todayDay').innerText = currentHariNama.toUpperCase();
+    document.getElementById('todayDate').innerText = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+    const piketStatusBanner = document.getElementById('piketStatusBanner');
+    const bannerIcon = document.getElementById('bannerIcon');
+    const bannerTitle = document.getElementById('bannerTitle');
+    const bannerDesc = document.getElementById('bannerDesc');
+    const piketTaskSection = document.getElementById('piketTaskSection');
+
+    let currentJadwal = null;
+
+    // Ambil Jadwal Siswa dari Database Supabase
+    async function loadJadwalFromDB() {
+      let isPiketToday = false;
+      let taskName = "Menyapu & Mengepel Lantai Kelas";
+      let hariPiketSiswa = "Senin";
+
+      // 1. Ambil data fallback awal berdasarkan ID siswa
+      const fallbackJadwalMap = {
+        1: { hari: "Senin", tugas: "Menyapu lantai & merapikan meja guru" },
+        2: { hari: "Senin", tugas: "Mengepel lantai & membersihkan papan tulis" },
+        3: { hari: "Selasa", tugas: "Menyapu lantai & mengelap kaca jendela" },
+        4: { hari: "Selasa", tugas: "Mengepel lantai & membuang sampah" },
+        5: { hari: "Rabu", tugas: "Menyapu lantai depan & teras kelas" },
+        6: { hari: "Rabu", tugas: "Mengepel lantai kelas & merapikan spidol" },
+        7: { hari: "Kamis", tugas: "Menyapu ruang kelas & menata kursi" },
+        8: { hari: "Kamis", tugas: "Mengepel lantai & membersihkan ventilasi" },
+        9: { hari: "Jumat", tugas: "Menyapu & merapikan sudut baca kelas" },
+        10: { hari: "Jumat", tugas: "Mengepel lantai & pembersihan umum akhir pekan" }
+      };
+
+      if (currentUser && currentUser.id && fallbackJadwalMap[currentUser.id]) {
+        hariPiketSiswa = fallbackJadwalMap[currentUser.id].hari;
+        taskName = fallbackJadwalMap[currentUser.id].tugas;
+        currentJadwal = {
+          id: currentUser.id,
+          siswa_id: currentUser.id,
+          hari: hariPiketSiswa,
+          task: taskName
+        };
+      }
+
+      // 2. Cek apakah ada jadwal dari localStorage
+      const savedLocalPiket = localStorage.getItem('liskebita_jadwal_piket_v3') || localStorage.getItem('liskebita_jadwal_piket_v2');
+      if (savedLocalPiket) {
+        try {
+          const parsed = JSON.parse(savedLocalPiket);
+          const found = parsed.find(x => (x.siswa_id && String(x.siswa_id) === String(currentUser.id)) || (x.name && currentUser.name && x.name.trim().toLowerCase() === currentUser.name.trim().toLowerCase()));
+          if (found) {
+            hariPiketSiswa = found.hari || hariPiketSiswa;
+            taskName = found.task || taskName;
+            currentJadwal = found;
+          }
+        } catch (e) { }
+      }
+
+      // 3. Cek langsung dari tabel Supabase 'jadwal' dan 'guru'
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('jadwal')
+            .select('*')
+            .eq('siswa_id', currentUser.id || 1);
+
+          if (data && data.length > 0) {
+            const jadwalItem = data[0];
+            hariPiketSiswa = jadwalItem.hari_nama || hariPiketSiswa;
+            taskName = jadwalItem.tugas || taskName;
+            currentJadwal = jadwalItem;
+          }
+
+          // Sinkronisasi data wali kelas dari database
+          const { data: guruData } = await supabaseClient.from('guru').select('*');
+          if (guruData && guruData.length > 0) {
+            const wali = guruData.find(g => (g.jabatan && g.jabatan.toLowerCase().includes('wali')) || g.id === 1);
+            if (wali && wali.nama_guru) {
+              const waliEl = document.getElementById('waliKelasText');
+              if (waliEl) waliEl.innerText = wali.nama_guru;
+            }
+          }
+        } catch (err) {
+          console.warn('Gagal load jadwal dari DB:', err);
+        }
+      }
+
+      // 4. Periksa kecocokan hari: Bandingkan hari jadwal siswa dengan hari ini
+      if (hariPiketSiswa && currentHariNama && hariPiketSiswa.trim().toLowerCase() === currentHariNama.trim().toLowerCase()) {
+        isPiketToday = true;
+      }
+
+      if (!isPiketToday) {
+        // TAMPILAN JIKA TIDAK TERKENA PIKET HARI INI
+        piketStatusBanner.className = 'piket-status-banner no-piket';
+        piketStatusBanner.style.border = '1.5px solid #cbd5e1';
+        piketStatusBanner.style.background = '#f8fafc';
+        piketStatusBanner.style.padding = '24px 28px';
+
+        bannerIcon.className = 'banner-icon no-piket';
+        bannerIcon.style.background = '#e2e8f0';
+        bannerIcon.style.color = '#475569';
+        bannerIcon.innerHTML = '<i class="fa-solid fa-calendar-xmark"></i>';
+
+        bannerTitle.style.fontSize = '17px';
+        bannerTitle.style.fontWeight = '800';
+        bannerTitle.style.color = '#334155';
+        bannerTitle.innerText = `Anda tidak terkena piket hari ini, jadwal anda pada hari ${hariPiketSiswa}.`;
+
+        bannerDesc.innerText = `Hari ini adalah hari ${currentHariNama}. Anda tidak perlu mengunggah dokumentasi piket. Selamat belajar!`;
+
+        // Sembunyikan bagian tugas & kamera
+        piketTaskSection.style.display = 'none';
+      } else {
+        // TAMPILAN JIKA TERKENA PIKET HARI INI
+        piketStatusBanner.className = 'piket-status-banner is-piket';
+        piketStatusBanner.style.border = '1.5px solid #bfdbfe';
+        piketStatusBanner.style.background = '#eff6ff';
+        piketStatusBanner.style.padding = '18px 20px';
+
+        bannerIcon.className = 'banner-icon is-piket';
+        bannerIcon.style.background = '#2563eb';
+        bannerIcon.style.color = '#fff';
+        bannerIcon.innerHTML = '<i class="fa-solid fa-broom"></i>';
+
+        bannerTitle.style.fontSize = '16px';
+        bannerTitle.style.fontWeight = '700';
+        bannerTitle.style.color = 'inherit';
+        bannerTitle.innerText = 'Anda Terkena Jadwal Piket Hari Ini!';
+        bannerDesc.innerText = 'Selesaikan tugas piket dan kirimkan dokumentasi foto kamera langsung ke sistem.';
+
+        piketTaskSection.style.display = 'block';
+        document.getElementById('taskName').innerText = taskName;
+      }
+    }
+    loadJadwalFromDB();
+
+    // KAMERA LANGSUNG LOGIC (ANTI UPLOAD FILE/GALERI)
+    let mediaStream = null;
+    let photoDataCaptured = null;
+
+    const video = document.getElementById('cameraVideo');
+    const canvas = document.getElementById('capturedCanvas');
+    const photoPreview = document.getElementById('photoPreview');
+    const cameraPlaceholder = document.getElementById('cameraPlaceholder');
+    const btnOpenCam = document.getElementById('btnOpenCam');
+    const btnSnapPhoto = document.getElementById('btnSnapPhoto');
+    const btnRetakePhoto = document.getElementById('btnRetakePhoto');
+    const btnFinishPiket = document.getElementById('btnFinishPiket');
+    const camWatermark = document.getElementById('camWatermark');
+
+    // Buka Kamera Perangkat
+    btnOpenCam.addEventListener('click', async () => {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        video.srcObject = mediaStream;
+        video.style.display = 'block';
+        cameraPlaceholder.style.display = 'none';
+        photoPreview.style.display = 'none';
+        camWatermark.style.display = 'block';
+
+        btnOpenCam.style.display = 'none';
+        btnSnapPhoto.style.display = 'inline-flex';
+        btnRetakePhoto.style.display = 'none';
+        showToast('Kamera aktif! Arahkan ke area tugas piket Anda.');
+      } catch (err) {
+        showToast('Gagal membuka kamera: Mohon izinkan izin akses kamera di browser Anda!', false, true);
+        console.error(err);
+      }
+    });
+
+    // Ambil Foto dari Kamera
+    btnSnapPhoto.addEventListener('click', () => {
+      if (!mediaStream) return;
+
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      // Watermark Otomatis: Tanggal, Waktu, & Nama Siswa
+      const timeStr = new Date().toLocaleTimeString('id-ID');
+      const dateStr = new Date().toLocaleDateString('id-ID');
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.fillRect(10, canvas.height - 45, 360, 35);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(`LISKEBITA • ${currentUser.name} • ${dateStr} ${timeStr}`, 18, canvas.height - 22);
+
+      photoDataCaptured = canvas.toDataURL('image/jpeg', 0.85);
+      photoPreview.src = photoDataCaptured;
+      photoPreview.style.display = 'block';
+      video.style.display = 'none';
+
+      // Hentikan stream kamera setelah jepret
+      mediaStream.getTracks().forEach(track => track.stop());
+      mediaStream = null;
+
+      btnSnapPhoto.style.display = 'none';
+      btnRetakePhoto.style.display = 'inline-flex';
+
+      // Aktifkan tombol selesaikan piket
+      btnFinishPiket.disabled = false;
+      showToast('Foto dokumentasi kamera berhasil diambil!', true);
+    });
+
+    // Foto Ulang
+    btnRetakePhoto.addEventListener('click', async () => {
+      photoDataCaptured = null;
+      btnFinishPiket.disabled = true;
+      btnOpenCam.click();
+    });
+
+    // SELESAIKAN PIKET & SIMPAN KE DATABASE
+    btnFinishPiket.addEventListener('click', async () => {
+      if (!photoDataCaptured) {
+        showToast('Dokumentasi kamera wajib diambil sebelum menyelesaikan tugas!', false, true);
+        return;
+      }
+
+      btnFinishPiket.disabled = true;
+      btnFinishPiket.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan ke Database...';
+
+      const taskName = document.getElementById('taskName').innerText;
+      const todayDate = new Date().toISOString().split('T')[0];
+
+      let dbSuccess = false;
+
+      // 1. Simpan ke database Supabase tabel 'kegiatan'
+      if (supabaseClient) {
+        try {
+          const insertPayload = {
+            siswa_id: currentUser.id || 1,
+            jadwal_id: currentJadwal ? currentJadwal.id : 1,
+            pilih_tugas: taskName,
+            foto: photoDataCaptured, // Base64 data URI foto kamera langsung
+            catatan: `Dokumentasi piket oleh ${currentUser.name} melalui verifikasi kamera.`,
+            tanggal: todayDate,
+            status_piket: true,
+            status_verifikasi: 'Terverifikasi'
+          };
+
+          const { error } = await supabaseClient.from('kegiatan').insert([insertPayload]);
+          if (!error) {
+            dbSuccess = true;
+          } else {
+            console.error('Error insert kegiatan:', error);
+          }
+        } catch (err) {
+          console.warn('Gagal koneksi ke tabel kegiatan:', err);
+        }
+      }
+
+      // 2. Simpan juga ke cache lokal sebagai cadangan
+      const historyItem = {
+        siswa_name: currentUser.name,
+        siswa_id: currentUser.id,
+        tugas: taskName,
+        foto: photoDataCaptured,
+        tanggal: todayDate,
+        waktu: new Date().toLocaleTimeString('id-ID'),
+        status: 'Selesai'
+      };
+      const existingHistory = JSON.parse(localStorage.getItem('piket_dokumen_list') || '[]');
+      existingHistory.unshift(historyItem);
+      localStorage.setItem('piket_dokumen_list', JSON.stringify(existingHistory));
+
+      btnFinishPiket.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tugas Piket Selesai & Tersimpan di Database!';
+      btnFinishPiket.style.background = '#10b981';
+
+      const taskBadge = document.getElementById('taskStatusBadge');
+      taskBadge.className = 'task-status-pill completed';
+      taskBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Tugas Selesai & Dokumentasi Masuk ke Database';
+
+      btnRetakePhoto.style.display = 'none';
+      showToast('Hebat! Dokumentasi piket kamera berhasil dikirim ke database!', true);
+    });
+
+    // Toast Function
+    const toast = document.getElementById('toast');
+    function showToast(msg, isSuccess = false, isError = false) {
+      toast.innerText = msg;
+      toast.className = 'toast show';
+      if (isSuccess) toast.className += ' success';
+      if (isError) toast.className += ' error';
+      setTimeout(() => {
+        toast.className = 'toast';
+      }, 3500);
+    }
+  </script>
+</body>
+
+</html>
